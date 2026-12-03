@@ -20,7 +20,10 @@ permissions:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    # Pinned: on ubuntu-latest, now Ubuntu 26.04 with kernel 7.0, Falco 0.44.1
+    # keeps restarting and no alert reaches the handler (weekly runs from
+    # 16 November 2026). Move on only together with a newer Falco release.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

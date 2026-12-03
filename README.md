@@ -195,7 +195,9 @@ The [E2E workflow](.github/workflows/e2e.yml) runs `e2e/run.sh` when `material/`
 27 October 2026 ([run](https://github.com/Gianmarco-Fabbri/Kubernetes-Incident-Response/actions/runs/40488210139)),
 with kind v0.33.0 (Kubernetes v1.37.0), kernel 6.17 on the GitHub runner,
 Cilium 1.20.4, Falco 0.44.1 (chart 9.1.0, `falco-rules:5`, container plugin 0.7.1)
-and Falcosidekick 2.32.0.
+and Falcosidekick 2.32.0. The workflow is pinned to the `ubuntu-24.04` runner: on
+Ubuntu 26.04 (kernel 7.0), the new `ubuntu-latest`, Falco 0.44.1 keeps restarting
+and no alert reaches the handler, so this Falco version is not validated on kernel 7.
 
 | Check | Result |
 |---|---|
