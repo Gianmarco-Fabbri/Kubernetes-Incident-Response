@@ -6,8 +6,10 @@ installation, Helm and an image build tool. Select and record a supported combin
 of Kubernetes, Cilium, kernel and container runtime. Do not replace an existing
 cluster's network plugin merely to run this project.
 
-The committed Falco configuration targets chart \textbf{9.1.0} and Falco
-\textbf{0.44.1}, using the modern-eBPF driver with kernel BTF support. The historical
+The committed Falco configuration targets chart \textbf{9.2.2} and Falco
+\textbf{0.45.2}, using the modern-eBPF driver with kernel BTF support. On Linux 7.x
+kernels Falco 0.45.1 or later is required: the verifier of those kernels rejects the
+modern-eBPF probe of earlier releases. The historical
 kernel-module configuration is not part of this deployment procedure. Falco and
 Cilium have distinct roles: syscall-based detection and network-policy enforcement,
 respectively.
@@ -77,7 +79,7 @@ helm repo update
   cp material/falco/falco-values.example.yaml "$FALCO_VALUES_DIR/values.yaml"
   perl -pi -e 's/CHANGE_ME/$ENV{FALCO_WEBHOOK_TOKEN}/g' \
     "$FALCO_VALUES_DIR/values.yaml"
-  helm upgrade --install falco falcosecurity/falco --version 9.1.0 \
+  helm upgrade --install falco falcosecurity/falco --version 9.2.2 \
     --reset-values -n falco -f "$FALCO_VALUES_DIR/values.yaml" --wait
 )
 unset FALCO_WEBHOOK_TOKEN

@@ -24,7 +24,7 @@
 # Environment overrides:
 #   CLUSTER_NAME     kind cluster name            (default: falco-e2e)
 #   CILIUM_VERSION   Cilium Helm chart version    (default: 1.20.4)
-#   FALCO_CHART_VERSION  Falco Helm chart version (default: 9.1.0)
+#   FALCO_CHART_VERSION  Falco Helm chart version (default: 9.2.2)
 #   NODE_PORT        vulnapp NodePort             (default: 32080)
 #   KEEP_CLUSTER     1 to keep the cluster on exit for inspection
 #   REUSE_CLUSTER    1 to reuse an existing cluster of the same name
@@ -33,7 +33,7 @@ set -Eeuo pipefail
 
 CLUSTER_NAME="${CLUSTER_NAME:-falco-e2e}"
 CILIUM_VERSION="${CILIUM_VERSION:-1.20.4}"
-FALCO_CHART_VERSION="${FALCO_CHART_VERSION:-9.1.0}"
+FALCO_CHART_VERSION="${FALCO_CHART_VERSION:-9.2.2}"
 NODE_PORT="${NODE_PORT:-32080}"
 GCC_IMAGE="gcc:14"
 BUSYBOX_IMAGE="busybox:1.37"

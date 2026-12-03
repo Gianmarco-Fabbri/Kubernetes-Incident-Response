@@ -9,7 +9,7 @@ durable event delivery or a production controller.
 
 \section{Current deployment procedure}
 
-Use the repository README from the repository root. It pins Falco chart 9.1.0,
+Use the repository README from the repository root. It pins Falco chart 9.2.2,
 uses modern eBPF (requiring kernel BTF), creates the authentication Secret and applies
 the Cilium isolation policy before enabling automatic response. Chapter~\ref{ch:ch2}
 describes the same deployment sequence and its environment requirements.
@@ -100,15 +100,16 @@ The following checks were completed for the current implementation:
 running non-root with a read-only filesystem and no network access, on every push.
 \item Both container images are built in CI; the target form and a loopback ping
 request pass a smoke test without network access.
-\item Helm chart 9.1.0 is rendered in CI; the webhook header, the policy-selector
+\item Helm chart 9.2.2 is rendered in CI; the webhook header, the policy-selector
 labels and the pod/namespace output fields are checked in the generated resources.
 \item Every manifest, including the \texttt{CiliumNetworkPolicy}, is validated
 against its schema with \texttt{kubeconform}.
 \end{itemize}
 
 An end-to-end test (\texttt{e2e/run.sh}) creates a single-node kind cluster with
-Cilium~1.20.4, installs Falco~0.44.1 and the handler with the commands of the
-README, and attacks the target. Its first passing run, on 27 October 2026, showed:
+Cilium~1.20.4, installs Falco and the handler with the commands of the README, and
+attacks the target. Its first passing run, on 27 October 2026 with Falco~0.44.1,
+showed:
 \begin{itemize}
 \item the reverse shell is detected by Falco with the pod and namespace fields, and
 exactly the compromised pod is relabelled;
@@ -119,6 +120,11 @@ application port, while a healthy replica can;
 \item an unrelated pod cannot reach the handler, and a webhook call without the token
 is rejected with HTTP~401.
 \end{itemize}
+The test runs every week to catch upstream drift. In November 2026 the GitHub runners
+moved to Linux~7.0, whose BPF verifier rejects the \texttt{signal\_deliver} program
+of the Falco~0.44.1 probe, so Falco never started. The configuration was moved to
+chart~9.2.2 and Falco~0.45.2, which carry the upstream fix.
+
 The test does not cover UDP/DNS, ICMP or established connections, bursts of events,
 handler upgrades or a multi-node cluster, and it does not exercise the custom
 network-tools rule: on kind, images loaded with \texttt{kind load} carry a generated

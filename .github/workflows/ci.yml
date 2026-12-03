@@ -101,7 +101,7 @@ jobs:
           # The token is a throwaway: this step only renders, it never deploys.
           sed 's/CHANGE_ME/ci-dummy-token/' \
             material/falco/falco-values.example.yaml > "$work/values.yaml"
-          helm template falco falcosecurity/falco --version 9.1.0 \
+          helm template falco falcosecurity/falco --version 9.2.2 \
             -n falco -f "$work/values.yaml" > "$work/rendered.yaml"
           RENDERED="$work/rendered.yaml" python - <<'PY'
           import base64, os, sys

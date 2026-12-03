@@ -88,7 +88,8 @@ not a detection guaranteed by this ruleset.
   version for new installations and record it.
 - Kernel with BTF support (Falco runs with the modern eBPF driver).
 - `kubectl`, `helm`, `docker` and `openssl` on the lab host.
-- Pinned versions: Falco chart **9.1.0** / Falco **0.44.1**. Direct Python
+- Pinned versions: Falco chart **9.2.2** / Falco **0.45.2**. On Linux 7.x kernels
+  Falco needs at least 0.45.1 (see [Validation status](#validation-status)). Direct Python
   dependencies are pinned too; image layers and transitive packages are not locked.
 
 Run all commands from the repository root. The image import below targets a
@@ -137,7 +138,7 @@ helm repo update
   trap 'rm -f "$FALCO_VALUES_DIR/values.yaml"; rmdir "$FALCO_VALUES_DIR"' EXIT
   cp material/falco/falco-values.example.yaml "$FALCO_VALUES_DIR/values.yaml"
   perl -pi -e 's/CHANGE_ME/$ENV{FALCO_WEBHOOK_TOKEN}/g' "$FALCO_VALUES_DIR/values.yaml"
-  helm upgrade --install falco falcosecurity/falco --version 9.1.0 \
+  helm upgrade --install falco falcosecurity/falco --version 9.2.2 \
     --reset-values -n falco -f "$FALCO_VALUES_DIR/values.yaml" --wait
 )
 unset FALCO_WEBHOOK_TOKEN
@@ -186,7 +187,7 @@ Falco, Falcosidekick, handler and Cilium logs.
   network-less handler image), Python compilation and YAML parsing of all manifests;
 - both container builds and a smoke test of the target with `--network none`
   (form GET and loopback ping POST);
-- a render of the Falco chart 9.1.0, checking the `X-Falco-Token` header, the labels
+- a render of the Falco chart 9.2.2, checking the `X-Falco-Token` header, the labels
   the two NetworkPolicies select on and the pod/namespace output fields;
 - `kubeconform` on every manifest, `CiliumNetworkPolicy` included.
 
@@ -195,9 +196,13 @@ The [E2E workflow](.github/workflows/e2e.yml) runs `e2e/run.sh` when `material/`
 27 October 2026 ([run](https://github.com/Gianmarco-Fabbri/Kubernetes-Incident-Response/actions/runs/40488210139)),
 with kind v0.33.0 (Kubernetes v1.37.0), kernel 6.17 on the GitHub runner,
 Cilium 1.20.4, Falco 0.44.1 (chart 9.1.0, `falco-rules:5`, container plugin 0.7.1)
-and Falcosidekick 2.32.0. The workflow is pinned to the `ubuntu-24.04` runner: on
-Ubuntu 26.04 (kernel 7.0), the new `ubuntu-latest`, Falco 0.44.1 keeps restarting
-and no alert reaches the handler, so this Falco version is not validated on kernel 7.
+and Falcosidekick 2.32.0.
+
+In November 2026 the GitHub runners moved to Linux 7.0, whose BPF verifier rejects
+the `signal_deliver` program of the Falco 0.44.1 modern-eBPF probe: Falco never
+started and the weekly runs failed. The fix
+([falcosecurity/libs#3119](https://github.com/falcosecurity/libs/pull/3119)) ships
+in Falco 0.45.1, so the lab now pins chart 9.2.2 with Falco 0.45.2.
 
 | Check | Result |
 |---|---|
