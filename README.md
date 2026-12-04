@@ -202,7 +202,9 @@ In November 2026 the GitHub runners moved to Linux 7.0, whose BPF verifier rejec
 the `signal_deliver` program of the Falco 0.44.1 modern-eBPF probe: Falco never
 started and the weekly runs failed. The fix
 ([falcosecurity/libs#3119](https://github.com/falcosecurity/libs/pull/3119)) ships
-in Falco 0.45.1, so the lab now pins chart 9.2.2 with Falco 0.45.2.
+in Falco 0.45.1, so the lab now pins chart 9.2.2 with Falco 0.45.2. With it the E2E
+passed again on 4 December 2026 on `ubuntu-latest`, whose runner image ships Linux 7.0
+([run](https://github.com/Gianmarco-Fabbri/Kubernetes-Incident-Response/actions/runs/47302262021)).
 
 | Check | Result |
 |---|---|

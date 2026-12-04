@@ -123,7 +123,8 @@ is rejected with HTTP~401.
 The test runs every week to catch upstream drift. In November 2026 the GitHub runners
 moved to Linux~7.0, whose BPF verifier rejects the \texttt{signal\_deliver} program
 of the Falco~0.44.1 probe, so Falco never started. The configuration was moved to
-chart~9.2.2 and Falco~0.45.2, which carry the upstream fix.
+chart~9.2.2 and Falco~0.45.2, which carry the upstream fix; with them the test passed
+again on 4 December 2026 on a Linux~7.0 runner.
 
 The test does not cover UDP/DNS, ICMP or established connections, bursts of events,
 handler upgrades or a multi-node cluster, and it does not exercise the custom
